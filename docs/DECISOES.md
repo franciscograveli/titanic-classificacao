@@ -1,7 +1,7 @@
 # Registro de decisões
 
 ## 30/11/2026: adotar as colunas de grupo (`GrupoViveu`, `GrupoMorreu`)
-**Decisão da dupla:** adotar. **Resultado no Kaggle:** pendente.
+**Decisão da dupla:** adotar. **Resultado no Kaggle:** deu certo (ver o fim desta seção).
 
 ### O problema
 - Soluções até aqui: A 0,77751, B 0,77511, C 0,77511, D 0,75358 no Kaggle. A: 0,8340 na validação cruzada repetida.
@@ -66,3 +66,22 @@ definição da solução A ("sem seleção de variáveis") e deixa a seleção p
 - As soluções anteriores ficaram abaixo da validação no Kaggle. O ganho no teste **não é garantido**.
 - A coluna só informa algo para quem tem colega de grupo no treino.
 - Em relação ao envio A anterior, o teste dessa variante mudou 12 das 418 previsões. Mudança não é sinônimo de acerto.
+
+### Resultado depois de aplicar (30/11)
+| Solução | CV antes → depois | Kaggle antes → depois |
+|---|---|---|
+| A | 0,8340 → 0,8489 | 0,77751 → 0,78947 |
+| B | 0,8274 → 0,8493 | 0,77511 → 0,79186 |
+| C | 0,8331 → 0,8495 | 0,77511 → 0,78947 (CSV igual ao de A) |
+| D | 0,8312 → 0,8447 | 0,75358 → 0,79186 |
+
+Posição da equipe: de 4.681 / 10.947 para 1.557 / 10.914.
+
+- A busca de parâmetros passou a escolher `gamma=0.03` (CV repetida 0,8489), um pouco abaixo de `gamma=0.01` (0,8508),
+  que é o valor da tabela de teste acima. Mantivemos o procedimento; é um empate na prática.
+- Entre antes e depois, também mudaram parâmetros e técnicas escolhidas. Por isso, a diferença no Kaggle não mede só as
+  colunas de grupo. A medida isolada é a da validação (0,8340 → 0,8508, mesmos parâmetros), reproduzida na seção 2.7 do notebook.
+- Na D, o grupo entrou como primeira etapa do pipeline do PyCaret; a validação interna e a refeita com scikit-learn
+  coincidiram (0,8259).
+- Das outras estratégias da tabela, só a comparação com e sem grupo é reproduzível pelos notebooks; as demais foram um
+  teste exploratório feito fora deles.
