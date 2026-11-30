@@ -1,0 +1,46 @@
+# Plano
+
+Proposta inicial. Nada aqui foi testado ainda neste dataset.
+
+## Estratégia
+| Solução | O que fazer |
+|---|---|
+| A: base | Triagem dos modelos por validação cruzada; o escolhido usa todas as variáveis |
+| B: redução | Mesmo modelo com LDA (supervisionado, usa `Survived` do treino; com 2 classes gera 1 componente) e com PCA (não supervisionado; testar o nº de componentes). A validação cruzada escolhe |
+| C: seleção | Mesmo modelo com técnicas vistas em aula: RFECV, RFE, `SelectKBest`, importância da Random Forest, correlação e eliminação por p-valor |
+| D: PyCaret | `setup`, `compare_models`, `tune_model`, `finalize_model`, `predict_model` |
+
+Variáveis novas a testar: título (em `Name`), tamanho da família (`SibSp + Parch + 1`), viaja sozinho,
+tamanho do grupo de bilhete, tarifa por pessoa, deck (1ª letra de `Cabin`) e cabine ausente.
+
+Atenção na D: o PyCaret tem separação e pré-processamento próprios. Configurar a validação o mais parecida possível
+com a das outras soluções e dizer no relatório o que ficou diferente.
+
+## Outliers
+Usar o que for melhor na validação cruzada. Comparar: sem tratamento; limites por IQR (1,5) limitando o valor;
+remoção por IQR; remoção por média ± 2,5 desvios. IQR e desvios são os critérios da aula (lá se substitui pela média ou se
+remove). Limites calculados e linhas removidas só no treino de cada parte (para remover, `Pipeline` do `imblearn`).
+
+## Métricas
+O enunciado pede as métricas no treino. Mostrar também a acurácia de validação cruzada, que é a que compara os modelos.
+Especificidade = VN / (VN + FP), calculada pela matriz de confusão.
+
+## Checklist
+- [x] Dados em `data/`
+- [x] Técnicas de aula levantadas (ver `CONTEXTO.md`)
+- [ ] Perguntas ao professor: limite de modelos? ranking é o geral do Kaggle? como mostrar a colocação de cada método?
+- [x] Credencial do Kaggle em `~/.kaggle/kaggle.json` (autenticação testada em 30/11)
+- [ ] Primeiro envio pelo CLI (antes dele, listar os envios retorna erro 400; a competição não exige aceitar regras)
+- [ ] EDA
+- [ ] NaN, outliers, categóricas, escala, variáveis novas
+- [ ] Soluções A, B, C, D com otimização de parâmetros
+- [ ] CSVs gerados e validados (`./run.sh check`)
+- [ ] Envio ao Kaggle, um print por solução
+- [ ] Relatório técnico e conclusão (melhor estratégia)
+- [ ] `./run.sh exec` roda do zero
+- [ ] Entrega no SIGAA até 04/12/2026
+
+## Situação do ambiente
+- Docker (Python 3.11): testado com dados sintéticos: `setup`, `compare_models`, `tune_model`, `finalize_model`, `predict_model`.
+- **Google Colab: não testado.** O PyCaret 3.3.2 declara suporte só a Python 3.9–3.11; se o Colab usar versão mais nova,
+  a solução D pode não rodar lá. O enunciado não exige Colab. Rodar no Docker e entregar o `.ipynb` já executado.

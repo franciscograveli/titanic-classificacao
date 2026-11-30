@@ -1,0 +1,11 @@
+.DS_Store
+__pycache__/
+.ipynb_checkpoints/
+.venv/
+.env
+kaggle.json
+logs.log
+catboost_info/
+# dados do Kaggle ficam fora do git
+data/*.csv
+.claude/settings.local.json

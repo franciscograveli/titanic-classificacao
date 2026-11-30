@@ -1,0 +1,2 @@
+# CLI do Kaggle, instalado fora do Docker (.venv). 1.7.4.5: versão testada com Python 3.9.
+kaggle==1.7.4.5
