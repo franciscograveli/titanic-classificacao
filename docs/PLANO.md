@@ -36,7 +36,8 @@ Especificidade = VN / (VN + FP), calculada pela matriz de confusão.
 - [x] NaN, outliers, categóricas, escala, variáveis novas
 - [x] Solução A: SVM (`C=3`, `gamma=0.01`, RBF), sem tratar outliers; CV repetida 0,8340
 - [x] Solução B: LDA (1 componente), SVM `C=10`, `gamma=0.1`; CV repetida 0,8274 (PCA com 14: 0,8269)
-- [ ] Soluções C e D com otimização de parâmetros
+- [x] Solução C: RFE com Random Forest (29 → 17 colunas), SVM `C=3`, `gamma=0.01`; CV repetida 0,8331 (ainda não enviada)
+- [ ] Solução D com otimização de parâmetros
 - [ ] CSVs gerados e validados (`./run.sh check`)
 - [ ] Envio ao Kaggle, um print por solução
 - [ ] Relatório técnico e conclusão (melhor estratégia)
