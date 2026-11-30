@@ -8,10 +8,11 @@ Trabalho Prático III de Aprendizado de Máquina (IF Sudeste MG). Prevê quem so
 |---|---|
 | `docs/` | Enunciado (PDF e síntese), plano e contexto |
 | `data/` | CSVs do Kaggle (fora do git) |
-| `notebooks/` | Código entregue: `titanic.ipynb` (EDA, escolha do modelo, soluções A, C e D) e `titanic_pca_lda.ipynb` (solução B: PCA e LDA) |
+| `notebooks/` | Código entregue: `titanic.ipynb` (EDA, preparação, soluções A, C e D e quadro) e `titanic_pca_lda.ipynb` (solução B: PCA e LDA) |
 | `scripts/` | Configuração comum e validador de submissão |
 | `submissions/` | CSVs enviados e log |
-| `relatorio/` | Relatório técnico, prints e `apresentacao.html` (slides: setas para navegar, `f` para tela cheia) |
+| `relatorio/` | `relatorio_tecnico.md` e `.html`, prints e `apresentacao.html` (slides: setas para navegar, `f` para tela cheia) |
+| `resultados/` | Quadro comparativo gerado pelos notebooks |
 | `CLAUDE.md` | Regras para o assistente de código |
 
 ## Como rodar
@@ -19,7 +20,7 @@ Trabalho Prático III de Aprendizado de Máquina (IF Sudeste MG). Prevê quem so
 2. `./run.sh build`
 3. `./run.sh lab` e abra http://localhost:8888
 
-Outros comandos: `./run.sh exec` (executa os notebooks do zero), `./run.sh check` (valida os CSVs) e `./run.sh shell`.
+Outros comandos: `./run.sh exec` (executa do zero: primeiro a solução B, depois o principal, que lê o resultado dela), `./run.sh check` (valida os CSVs) e `./run.sh shell`.
 
 ## CLI do Kaggle
 1. `python3 -m venv .venv && .venv/bin/pip install -r requirements-kaggle.txt`

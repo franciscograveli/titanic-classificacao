@@ -46,6 +46,8 @@ Python 3.11 no Docker (o PyCaret 3.3.2 declara suporte a 3.9–3.11).
 - Entregável: **dois** notebooks (pedido da dupla). `notebooks/titanic.ipynb` (EDA, preparação, soluções A, C e D) e
   `notebooks/titanic_pca_lda.ipynb` (solução B). A preparação do B é copiada do principal: ao mudar uma, mudar a outra.
   Não criar outros notebooks sem a dupla pedir.
+- Estilo: o do trabalho anterior (github.com/franciscograveli/spaceship-data-analys): etapas em ordem, pandas simples,
+  textos na voz da dupla. Executar o B antes do principal (o quadro lê `resultados/solucao_B.csv`).
 - Decisões de estratégia e o porquê delas ficam em `docs/DECISOES.md`.
 - O notebook acha os dados por caminho relativo (`../data/`) ou `/content/` (Colab). Sem caminho fixo da máquina.
 - Submissões: `submissions/AAAA-MM-DD_NN_solucao.csv`, colunas `PassengerId,Survived`. Cada envio ganha uma linha no `LOG.md`.

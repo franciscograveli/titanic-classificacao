@@ -85,3 +85,26 @@ Posição da equipe: de 4.681 / 10.947 para 1.557 / 10.914.
   coincidiram (0,8259).
 - Das outras estratégias da tabela, só a comparação com e sem grupo é reproduzível pelos notebooks; as demais foram um
   teste exploratório feito fora deles.
+
+## 30/11/2026: reorganizar no padrão do trabalho anterior (Spaceship Titanic)
+**Motivo (dupla):** o trabalho estava confuso e abaixo do anterior.
+
+**O que mudou:** notebook na ordem das etapas; preparação em pandas com treino e teste juntos; só ficaram como classes o
+que aprende com o treino (`IdadeMediana`, `DestinoGrupo`; `SemGrupo` serve só para a comparação); menos comparações;
+quadro gerado pelo código; relatório em linguagem da dupla, com seção sobre os passageiros.
+
+**Decisões e o porquê:**
+- **Padronizar só as numéricas.** Num teste padronizando também as colunas 0/1, a validação do SVM foi de 0,8463, contra
+  0,8516 só com as numéricas (ambos sem remover outliers). Isso não afeta a D, que usa o pré-processamento do PyCaret.
+- **`GrupoBilhete` nas 1.309 linhas.** Mesma definição para treino e teste, sem usar `Survived`.
+- **Outliers: aplicar fator 8 do IQR na tarifa.** Nenhum fator melhorou (sem remover 0,8516; fator 8 0,8496). Aplicamos
+  o mais leve para o modelo final de fato eliminar outliers, como no trabalho anterior. **Não é ganho.**
+- **C só com importância da Random Forest** (a anterior comparava quatro técnicas), com os parâmetros da A.
+- **D:** mantido o CatBoost escolhido pela validação (0,8415), embora o Ridge da versão anterior tenha ido melhor no
+  Kaggle. Trocar pela nota do teste seria escolher pelo teste.
+- **Melhor solução: C.** Empata no Kaggle com A e B (previsões iguais) com 20 colunas em vez de 31.
+
+**Ressalva:** as comparações de outliers e de grupo usam o SVM com `C=3`, `gamma=0.01`, valores já conhecidos de testes
+anteriores nos mesmos dados; a busca final confirmou esses parâmetros. As validações podem estar um pouco otimistas.
+
+A versão anterior está no commit `d5ad62c`.

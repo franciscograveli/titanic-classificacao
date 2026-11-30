@@ -1,3 +1,5 @@
+> **30/11, versão final:** o trabalho foi reorganizado (ver `DECISOES.md`). O plano abaixo é o histórico; a situação atual está em `CONFERENCIA.md`.
+
 # Plano
 
 Resultados já obtidos aparecem no checklist; o restante é proposta ainda não testada.
