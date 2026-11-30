@@ -31,17 +31,17 @@ Especificidade = VN / (VN + FP), calculada pela matriz de confusão.
 - [ ] Perguntas ao professor: limite de modelos? ranking é o geral do Kaggle? como mostrar a colocação de cada método?
 - [x] Credencial do Kaggle em `~/.kaggle/kaggle.json` (autenticação testada em 30/11)
 - [x] Envio pelo CLI funciona (antes do 1º envio, listar os envios retornava erro 400)
-- [x] A e B enviadas em 30/11: Kaggle 0,77751 e 0,77511
+- [x] Enviadas em 30/11: A 0,77751, B 0,77511, C 0,77511, D 0,75358
 - [x] EDA
 - [x] NaN, outliers, categóricas, escala, variáveis novas
 - [x] Solução A: SVM (`C=3`, `gamma=0.01`, RBF), sem tratar outliers; CV repetida 0,8340
 - [x] Solução B: LDA (1 componente), SVM `C=10`, `gamma=0.1`; CV repetida 0,8274 (PCA com 14: 0,8269)
-- [x] Solução C: RFE com Random Forest (29 → 17 colunas), SVM `C=3`, `gamma=0.01`; CV repetida 0,8331 (ainda não enviada)
-- [ ] Solução D com otimização de parâmetros
-- [ ] CSVs gerados e validados (`./run.sh check`)
+- [x] Solução C: RFE com Random Forest (29 → 17 colunas), SVM `C=3`, `gamma=0.01`; CV repetida 0,8331
+- [x] Solução D: PyCaret, Gradient Boosting; CV repetida 0,8312
+- [x] CSVs gerados e validados (`./run.sh check`)
 - [ ] Envio ao Kaggle, um print por solução
-- [ ] Relatório técnico e conclusão (melhor estratégia)
-- [ ] `./run.sh exec` roda do zero
+- [ ] Relatório técnico (texto e conclusão prontos; faltam nomes da dupla e prints)
+- [x] `./run.sh exec` roda do zero (30/11, quatro notebooks)
 - [ ] Entrega no SIGAA até 04/12/2026
 
 ## Situação do ambiente

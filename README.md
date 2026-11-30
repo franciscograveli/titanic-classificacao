@@ -8,7 +8,7 @@ Trabalho Prático III de Aprendizado de Máquina (IF Sudeste MG). Prevê quem so
 |---|---|
 | `docs/` | Enunciado (PDF e síntese), plano e contexto |
 | `data/` | CSVs do Kaggle (fora do git) |
-| `notebooks/` | Código entregue: `titanic_A.ipynb` (EDA, escolha do modelo e solução A), `titanic_B.ipynb` (PCA e LDA) e `titanic_C.ipynb` (seleção de variáveis) |
+| `notebooks/` | Código entregue: `titanic_A.ipynb` (EDA, escolha do modelo e solução A), `titanic_B.ipynb` (PCA e LDA), `titanic_C.ipynb` (seleção de variáveis) e `titanic_D.ipynb` (PyCaret) |
 | `scripts/` | Configuração comum e validador de submissão |
 | `submissions/` | CSVs enviados e log |
 | `relatorio/` | Relatório técnico e prints |
