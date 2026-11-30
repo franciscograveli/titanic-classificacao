@@ -5,10 +5,16 @@ Competição: https://www.kaggle.com/competitions/titanic (alvo `Survived`, mét
 **Entrega: 04/12/2026 no SIGAA.** O repositório fica em `VD/` só por organização; a disciplina não é Visualização de Dados.
 
 ## Leia primeiro
-- `docs/ENUNCIADO.md`: síntese do enunciado. `docs/enunciado.pdf` é a fonte oficial em caso de dúvida.
-- `docs/PLANO.md`: estratégia das 4 soluções e checklist.
-- `docs/CONTEXTO.md`: o que reaproveitar dos trabalhos anteriores.
+- `docs/REQUISITOS.md`: enunciado, o que já foi atendido e o que falta. `docs/enunciado.pdf` é a fonte oficial.
+- `docs/DECISOES.md`: o que foi decidido e por quê.
 - `submissions/LOG.md`: histórico de envios. Consulte antes de sugerir um experimento.
+
+## Skills
+Os procedimentos do projeto estão em `skills/` (o link `.claude/skills` aponta para lá). As regras deste arquivo valem
+para todas elas.
+- `rodar-e-conferir`: depois de mudar notebooks ou preparação.
+- `enviar-ao-kaggle`: antes de qualquer envio.
+- `relatorio-e-apresentacao`: ao mudar resultados, textos, gráficos ou slides.
 
 ## Como responder
 - Em português. Explique o **porquê** de cada técnica: o trabalho precisa ser entendido e defendido.
@@ -22,7 +28,7 @@ Competição: https://www.kaggle.com/competitions/titanic (alvo `Survived`, mét
 - Outliers: remover ou limitar **só no treino**. A submissão tem sempre as 418 linhas.
 - As soluções A, B e C usam **o mesmo modelo**, o mesmo tratamento e a mesma validação.
 - **A decisão vem da validação cruzada** (`StratifiedKFold(5, shuffle=True, random_state=42)`; usar repetida para comparar
-  diferenças pequenas). O Kaggle só confirma. Os valores vivem em `scripts/config.py`.
+  diferenças pequenas). O Kaggle só confirma.
 - Nunca inventar métrica, pontuação ou posição. O que não foi executado fica como "pendente".
 
 ## Envios ao Kaggle
@@ -51,4 +57,6 @@ Python 3.11 no Docker (o PyCaret 3.3.2 declara suporte a 3.9–3.11).
 - Decisões de estratégia e o porquê delas ficam em `docs/DECISOES.md`.
 - O notebook acha os dados por caminho relativo (`../data/`) ou `/content/` (Colab). Sem caminho fixo da máquina.
 - Submissões: `submissions/AAAA-MM-DD_NN_solucao.csv`, colunas `PassengerId,Survived`. Cada envio ganha uma linha no `LOG.md`.
+- **Não apagar** `CLAUDE.md`, `README.md`, CSVs de `submissions/`, o log nem prints antigos: o professor pode avaliar o
+  processo por eles.
 - Relatório em `relatorio/relatorio_tecnico.md`; prints em `relatorio/prints/`.

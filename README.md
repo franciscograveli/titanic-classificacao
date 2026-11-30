@@ -3,14 +3,26 @@
 Trabalho Prático III de Aprendizado de Máquina (IF Sudeste MG). Prevê quem sobreviveu no
 [Titanic](https://www.kaggle.com/competitions/titanic). Entrega: 04/12/2026.
 
+## Resultado final
+| Solução | Validação cruzada | Kaggle |
+|---|---|---|
+| A: SVM | 0,8496 | 0,79186 |
+| B: PCA + SVM | 0,8496 | 0,79186 |
+| **C: seleção + SVM** (melhor) | 0,8506 | 0,79186 |
+| D: PyCaret (CatBoost) | 0,8415 | 0,77511 |
+
+Os arquivos `.html` de `relatorio/` precisam ser baixados e abertos no navegador. Material das aulas:
+https://github.com/mramgti/ML
+
 ## Estrutura
 | Caminho | Conteúdo |
 |---|---|
-| `docs/` | Enunciado (PDF e síntese), plano e contexto |
+| `docs/` | `enunciado.pdf`, `REQUISITOS.md` (o que foi atendido) e `DECISOES.md` (o porquê das escolhas) |
 | `data/` | CSVs do Kaggle (fora do git) |
 | `notebooks/` | Código entregue: `titanic.ipynb` (EDA, preparação, soluções A, C e D e quadro) e `titanic_pca_lda.ipynb` (solução B: PCA e LDA) |
-| `scripts/` | Configuração comum e validador de submissão |
-| `submissions/` | CSVs enviados e log |
+| `scripts/` | Validador de submissão |
+| `skills/` | Procedimentos usados no projeto (skills do Claude Code) |
+| `submissions/` | CSVs de todas as versões (a final é de 09 a 12) e o log com o que funcionou e o que falhou |
 | `relatorio/` | `relatorio_tecnico.md` e `.html`, prints e `apresentacao.html` (slides: setas para navegar, `f` para tela cheia) |
 | `resultados/` | Quadro comparativo gerado pelos notebooks |
 | `CLAUDE.md` | Regras para o assistente de código |
