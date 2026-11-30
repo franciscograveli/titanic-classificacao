@@ -13,8 +13,8 @@ Aprendizado de Máquina, IF Sudeste MG. Trabalho Prático III.
 ## 5. Quadro comparativo
 | Solução | Acurácia treino | Precisão | Especificidade | Recall | F1 | Acurácia CV (5 partes × 10) | Kaggle |
 |---|---|---|---|---|---|---|---|
-| A: base (SVM) | 0,8373 | 0,8167 | 0,8962 | 0,7427 | 0,7779 | 0,8340 ± 0,025 | pendente |
-| B: LDA (SVM) | 0,8395 | 0,8262 | 0,9035 | 0,7368 | 0,7790 | 0,8274 ± 0,025 | pendente |
+| A: base (SVM) | 0,8373 | 0,8167 | 0,8962 | 0,7427 | 0,7779 | 0,8340 ± 0,025 | 0,77751 |
+| B: LDA (SVM) | 0,8395 | 0,8262 | 0,9035 | 0,7368 | 0,7790 | 0,8274 ± 0,025 | 0,77511 |
 | C: seleção | pendente | | | | | | |
 | D: PyCaret | pendente | | | | | | |
 

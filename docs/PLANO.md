@@ -30,7 +30,8 @@ Especificidade = VN / (VN + FP), calculada pela matriz de confusão.
 - [x] Técnicas de aula levantadas (ver `CONTEXTO.md`)
 - [ ] Perguntas ao professor: limite de modelos? ranking é o geral do Kaggle? como mostrar a colocação de cada método?
 - [x] Credencial do Kaggle em `~/.kaggle/kaggle.json` (autenticação testada em 30/11)
-- [ ] Primeiro envio pelo CLI (antes dele, listar os envios retorna erro 400; a competição não exige aceitar regras)
+- [x] Envio pelo CLI funciona (antes do 1º envio, listar os envios retornava erro 400)
+- [x] A e B enviadas em 30/11: Kaggle 0,77751 e 0,77511
 - [x] EDA
 - [x] NaN, outliers, categóricas, escala, variáveis novas
 - [x] Solução A: SVM (`C=3`, `gamma=0.01`, RBF), sem tratar outliers; CV repetida 0,8340
