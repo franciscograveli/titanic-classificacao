@@ -2,7 +2,7 @@
 
 Aprendizado de Máquina, IF Sudeste MG, Prof. Maycon Ramos. Trabalho Prático III.
 
-**Dupla:** _preencher_
+**Dupla:** Francisco Carlos de Assis Santos Junior e Luan Souza Cunha
 
 Código: `titanic_A.ipynb`, `titanic_B.ipynb`, `titanic_C.ipynb` e `titanic_D.ipynb`.
 
@@ -141,10 +141,14 @@ As cinco primeiras métricas são do **treino**, como pede o enunciado. Especifi
 
 ## 6. Colocação no Kaggle
 Envios feitos em 30/11/2026. A posição da equipe no Kaggle vale para o **melhor** envio; B, C e D não têm posição
-própria. Com a solução A, a equipe estava na posição **4.669 de 10.929** logo após o envio e **4.675 de 10.939** após o
-envio da D (a tabela muda com o tempo).
+própria. Com a solução A, a equipe estava na posição **4.669 de 10.929** logo após o envio e **4.681 de 10.947** no
+momento do print do ranking (a tabela muda com o tempo).
 
-_Prints: pendentes (pasta `prints/`)._
+### 6.1 Pontuação das quatro soluções
+![Envios das soluções A, B, C e D com as pontuações no Kaggle](prints/01_submissions.jpg)
+
+### 6.2 Posição no ranking (melhor envio: solução A)
+![Posição 4681 da equipe no ranking do Kaggle, com 0,77751](prints/02_ranking.jpg)
 
 ## 7. Conclusão: melhor estratégia
 A melhor estratégia foi a **solução A: SVM com todas as variáveis preparadas**. Ela teve a maior acurácia na validação

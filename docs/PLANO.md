@@ -39,8 +39,8 @@ Especificidade = VN / (VN + FP), calculada pela matriz de confusão.
 - [x] Solução C: RFE com Random Forest (29 → 17 colunas), SVM `C=3`, `gamma=0.01`; CV repetida 0,8331
 - [x] Solução D: PyCaret, Gradient Boosting; CV repetida 0,8312
 - [x] CSVs gerados e validados (`./run.sh check`)
-- [ ] Envio ao Kaggle, um print por solução
-- [ ] Relatório técnico (texto e conclusão prontos; faltam nomes da dupla e prints)
+- [x] Prints: pontuação das quatro soluções e posição no ranking (30/11)
+- [x] Relatório técnico em markdown, com nomes, prints e conclusão
 - [x] `./run.sh exec` roda do zero (30/11, quatro notebooks)
 - [ ] Entrega no SIGAA até 04/12/2026
 
