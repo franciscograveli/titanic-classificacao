@@ -8,7 +8,7 @@ Trabalho Prático III de Aprendizado de Máquina (IF Sudeste MG). Prevê quem so
 |---|---|
 | `docs/` | Enunciado (PDF e síntese), plano e contexto |
 | `data/` | CSVs do Kaggle (fora do git) |
-| `notebooks/` | `titanic.ipynb`, o código entregue (a criar) |
+| `notebooks/` | Código entregue: `titanic_A.ipynb` (EDA, escolha do modelo e solução A) e `titanic_B.ipynb` (PCA e LDA) |
 | `scripts/` | Configuração comum e validador de submissão |
 | `submissions/` | CSVs enviados e log |
 | `relatorio/` | Relatório técnico e prints |
@@ -19,7 +19,7 @@ Trabalho Prático III de Aprendizado de Máquina (IF Sudeste MG). Prevê quem so
 2. `./run.sh build`
 3. `./run.sh lab` e abra http://localhost:8888
 
-Outros comandos: `./run.sh exec` (executa o notebook do zero), `./run.sh check` (valida os CSVs) e `./run.sh shell`.
+Outros comandos: `./run.sh exec` (executa os notebooks do zero), `./run.sh check` (valida os CSVs) e `./run.sh shell`.
 
 ## CLI do Kaggle
 1. `python3 -m venv .venv && .venv/bin/pip install -r requirements-kaggle.txt`

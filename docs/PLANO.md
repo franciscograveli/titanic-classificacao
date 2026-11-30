@@ -1,6 +1,6 @@
 # Plano
 
-Proposta inicial. Nada aqui foi testado ainda neste dataset.
+Resultados já obtidos aparecem no checklist; o restante é proposta ainda não testada.
 
 ## Estratégia
 | Solução | O que fazer |
@@ -31,9 +31,11 @@ Especificidade = VN / (VN + FP), calculada pela matriz de confusão.
 - [ ] Perguntas ao professor: limite de modelos? ranking é o geral do Kaggle? como mostrar a colocação de cada método?
 - [x] Credencial do Kaggle em `~/.kaggle/kaggle.json` (autenticação testada em 30/11)
 - [ ] Primeiro envio pelo CLI (antes dele, listar os envios retorna erro 400; a competição não exige aceitar regras)
-- [ ] EDA
-- [ ] NaN, outliers, categóricas, escala, variáveis novas
-- [ ] Soluções A, B, C, D com otimização de parâmetros
+- [x] EDA
+- [x] NaN, outliers, categóricas, escala, variáveis novas
+- [x] Solução A: SVM (`C=3`, `gamma=0.01`, RBF), sem tratar outliers; CV repetida 0,8340
+- [x] Solução B: LDA (1 componente), SVM `C=10`, `gamma=0.1`; CV repetida 0,8274 (PCA com 14: 0,8269)
+- [ ] Soluções C e D com otimização de parâmetros
 - [ ] CSVs gerados e validados (`./run.sh check`)
 - [ ] Envio ao Kaggle, um print por solução
 - [ ] Relatório técnico e conclusão (melhor estratégia)

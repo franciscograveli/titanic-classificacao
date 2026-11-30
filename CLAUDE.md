@@ -38,12 +38,13 @@ Limite: 10 envios por dia, então não gastar à toa.
 Python 3.11 no Docker (o PyCaret 3.3.2 declara suporte a 3.9–3.11).
 - `./run.sh build`: constrói a imagem
 - `./run.sh lab`: JupyterLab em http://localhost:8888
-- `./run.sh exec`: executa o notebook do zero (confirma que roda de ponta a ponta)
+- `./run.sh exec`: executa os notebooks do zero (confirma que roda de ponta a ponta)
 - `./run.sh check`: valida os CSVs de `submissions/`
 - `./run.sh shell`: terminal no container
 
 ## Convenções
-- Entregável principal: `notebooks/titanic.ipynb` (um só, seções na ordem do enunciado).
+- Entregável: um notebook por solução em `notebooks/` (`titanic_A.ipynb`, `titanic_B.ipynb`, ...). O A tem a EDA e a
+  escolha do modelo; os demais são curtos. A preparação é copiada do A: ao mudá-la, mudar em todos.
 - O notebook acha os dados por caminho relativo (`../data/`) ou `/content/` (Colab). Sem caminho fixo da máquina.
 - Submissões: `submissions/AAAA-MM-DD_NN_solucao.csv`, colunas `PassengerId,Survived`. Cada envio ganha uma linha no `LOG.md`.
 - Relatório em `relatorio/relatorio_tecnico.md`; prints em `relatorio/prints/`.
