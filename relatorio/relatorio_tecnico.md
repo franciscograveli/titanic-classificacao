@@ -4,7 +4,7 @@ Aprendizado de Máquina, IF Sudeste MG, Prof. Maycon Ramos. Trabalho Prático II
 
 **Dupla:** Francisco Carlos de Assis Santos Junior e Luan Souza Cunha
 
-Código: `titanic_A.ipynb`, `titanic_B.ipynb`, `titanic_C.ipynb` e `titanic_D.ipynb`.
+Código: `titanic.ipynb` (soluções A, C e D) e `titanic_pca_lda.ipynb` (solução B).
 
 ## 1. Problema
 Classificação binária da competição [Titanic](https://www.kaggle.com/competitions/titanic): prever se cada passageiro

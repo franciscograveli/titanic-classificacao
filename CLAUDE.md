@@ -43,8 +43,10 @@ Python 3.11 no Docker (o PyCaret 3.3.2 declara suporte a 3.9–3.11).
 - `./run.sh shell`: terminal no container
 
 ## Convenções
-- Entregável: um notebook por solução em `notebooks/` (`titanic_A.ipynb`, `titanic_B.ipynb`, ...). O A tem a EDA e a
-  escolha do modelo; os demais são curtos. A preparação é copiada do A: ao mudá-la, mudar em todos.
+- Entregável: **dois** notebooks (pedido da dupla). `notebooks/titanic.ipynb` (EDA, preparação, soluções A, C e D) e
+  `notebooks/titanic_pca_lda.ipynb` (solução B). A preparação do B é copiada do principal: ao mudar uma, mudar a outra.
+  Não criar outros notebooks sem a dupla pedir.
+- Decisões de estratégia e o porquê delas ficam em `docs/DECISOES.md`.
 - O notebook acha os dados por caminho relativo (`../data/`) ou `/content/` (Colab). Sem caminho fixo da máquina.
 - Submissões: `submissions/AAAA-MM-DD_NN_solucao.csv`, colunas `PassengerId,Survived`. Cada envio ganha uma linha no `LOG.md`.
 - Relatório em `relatorio/relatorio_tecnico.md`; prints em `relatorio/prints/`.
