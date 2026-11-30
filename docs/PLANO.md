@@ -37,7 +37,7 @@ Especificidade = VN / (VN + FP), calculada pela matriz de confusão.
 - [x] Versão 1 (sem colunas de grupo): A, B, C e D enviadas (melhor: 0,77751)
 - [x] Versão final com colunas de grupo (ver `DECISOES.md`): CV 0,8489 / 0,8493 / 0,8495 / 0,8447; Kaggle A 0,78947, B 0,79186, D 0,79186; C igual à A
 - [x] Conferência com o enunciado (`CONFERENCIA.md`)
-- [ ] Apresentação em HTML
+- [x] Apresentação em HTML (`relatorio/apresentacao.html`)
 - Histórico da versão 1:
 - [x] Solução A: SVM (`C=3`, `gamma=0.01`, RBF), sem tratar outliers; CV repetida 0,8340
 - [x] Solução B: LDA (1 componente), SVM `C=10`, `gamma=0.1`; CV repetida 0,8274 (PCA com 14: 0,8269)

@@ -11,7 +11,7 @@ Trabalho Prático III de Aprendizado de Máquina (IF Sudeste MG). Prevê quem so
 | `notebooks/` | Código entregue: `titanic.ipynb` (EDA, escolha do modelo, soluções A, C e D) e `titanic_pca_lda.ipynb` (solução B: PCA e LDA) |
 | `scripts/` | Configuração comum e validador de submissão |
 | `submissions/` | CSVs enviados e log |
-| `relatorio/` | Relatório técnico e prints |
+| `relatorio/` | Relatório técnico, prints e `apresentacao.html` (slides: setas para navegar, `f` para tela cheia) |
 | `CLAUDE.md` | Regras para o assistente de código |
 
 ## Como rodar
