@@ -44,6 +44,9 @@ de cada parte da validação cruzada.
 | `Embarked` | porto mais frequente no treino | são só 2 casos |
 | `Cabin` | deck `Ausente` e `TemCabine` | falta em cerca de 77% do treino |
 
+`Embarked` e `Fare` usam o treino inteiro, fora do pipeline. Na prática não muda a validação: no treino faltam só 2 portos, e a única
+tarifa ausente está no teste. A tarifa **0** não é tratada como ausente (veja a seção 6.2).
+
 ### 2.4 Variáveis categóricas
 `Sex`, `Embarked`, `Titulo` e `Deck` viraram colunas 0/1 (*one-hot encoding*). No total, o modelo recebe 31 colunas.
 
@@ -59,8 +62,12 @@ Usamos o **IQR** na tarifa: é outlier quem paga mais que `Q3 + fator × IQR`. S
 | **8** | **16 (1,8%)** | **0,8496** |
 
 **Nenhum fator melhorou o modelo.** Aplicamos o fator 8, que tira só os casos extremos (tarifa acima de 215,7). A
-diferença para não remover é pequena perto da variação entre as partes (cerca de 0,025). Fatores menores tiram
+diferença para não remover é pequena perto da variação entre as partes (cerca de 0,02). Fatores menores tiram
 passageiros que apenas pagaram caro, e entre os 116 do fator 1,5, 68% sobreviveram.
+
+**Limite do critério:** a tarifa é o valor do **bilhete todo** (na 1ª classe, a mediana vai de 27,7 com 1 pessoa a 150,2 com 4). Os 16
+removidos são da 1ª classe e dividem só 6 bilhetes; por pessoa, a tarifa deles (mediana 45,5) não é tão extrema. Por isso criamos
+`TarifaPessoa`.
 
 ### 2.6 Colunas de grupo
 Dos 64 grupos de mulheres e meninos no mesmo bilhete, em 48 todos sobreviveram, em 14 todos morreram e só 2 foram
@@ -108,6 +115,10 @@ as 31 colunas, com `C=3` e `gamma=0.01`. Validação cruzada: **0,8496**.
 Ficou o PCA. Ele não usa a resposta e guarda a maior variância; 12 componentes já explicam 95%, mas a busca preferiu 20.
 O LDA usa a resposta e, com 2 classes, só consegue criar 1 componente.
 
+**Por que a B deu o mesmo resultado da A?** Explicação provável: com 20 componentes o PCA guarda mais de 99% da variância e só gira
+os eixos dos dados. O SVM com kernel RBF decide pela distância entre passageiros, que a rotação quase não muda, então as 418
+previsões do teste coincidem. Não testamos isso separadamente; o que sabemos é que os resultados são iguais.
+
 ### 4.3 Solução C: seleção de variáveis com o mesmo SVM
 Uma Random Forest mede a **importância** de cada coluna, e ficam as mais importantes. Quem prevê é o SVM. Testamos de 8 a
 26 colunas: com **20** a validação foi a maior (**0,8506**). Saíram `Sozinho`, `Embarked_C`, `Embarked_Q`,
@@ -128,6 +139,7 @@ idade ausente recebe a mediana geral, a escolha usa 80% do treino e não há rem
 
 ## 5. Resultados
 
+### 5.1 Quadro das quatro soluções
 As cinco primeiras métricas são do **treino**. A pontuação do Kaggle é a do **teste**.
 
 | Solução | Acurácia (treino) | Precisão | Especificidade | Recall | F1 | Validação cruzada | Kaggle |
@@ -140,7 +152,61 @@ As cinco primeiras métricas são do **treino**. A pontuação do Kaggle é a do
 **A, B e C fizeram exatamente as mesmas 418 previsões no teste** (os três arquivos `.csv` são iguais). Por isso a
 pontuação é a mesma. Enviamos o arquivo uma vez, com o nome da solução A.
 
-### 5.1 Colocação no ranking do Kaggle
+### 5.2 Comparativo de todos os modelos testados
+
+Além das quatro soluções, comparamos os seis modelos da seção 3 (cada um com os melhores parâmetros) e o CatBoost da D. Só o SVM (A, B e C) e a D foram enviados ao Kaggle; os outros ficaram só na validação, para não gastar envios (o limite é de 10 por dia). A coluna **treino − validação** mostra o quanto o modelo decorou o treino. O CatBoost usa o pré-processamento do PyCaret (seção 4.4), por isso não é idêntico ao pipeline dos outros.
+
+| Modelo | Acurácia (treino) | Precisão | Especificidade | Recall | F1 | Validação cruzada | Treino − validação | Kaggle |
+|---|---|---|---|---|---|---|---|---|
+| **SVM (A, B e C)** | 0,8541 | 0,8533 | 0,9199 | 0,7485 | 0,7975 | **0,8496** | 0,0045 | **0,79186** |
+| CatBoost (D) | 0,9338 | 0,9408 | 0,9654 | 0,8830 | 0,9111 | 0,8415 | 0,0923 | 0,77511 |
+| Regressão Logística | 0,8552 | 0,8277 | 0,8980 | 0,7865 | 0,8066 | 0,8412 | 0,0140 | não enviado |
+| Random Forest | 0,8889 | 0,8907 | 0,9381 | 0,8099 | 0,8484 | 0,8394 | 0,0495 | não enviado |
+| Árvore de Decisão | 0,8709 | 0,8721 | 0,9290 | 0,7778 | 0,8223 | 0,8379 | 0,0330 | não enviado |
+| KNN | 0,8563 | 0,8147 | 0,8852 | 0,8099 | 0,8123 | 0,8215 | 0,0348 | não enviado |
+| Naive Bayes | 0,8193 | 0,7257 | 0,7996 | 0,8509 | 0,7833 | 0,8094 | 0,0099 | não enviado |
+
+**Como ler as métricas** (a classe positiva é "sobreviveu"): a **precisão** diz, entre os que o modelo previu como sobreviventes, quantos de fato sobreviveram; o **recall**, entre os que sobreviveram, quantos o modelo encontrou; a **especificidade**, entre os que morreram, quantos o modelo acertou; o **F1** é a média harmônica de precisão e recall.
+
+### 5.3 O que a comparação mostra
+
+- **O SVM foi o melhor na validação (0,8496) e quase não decorou o treino** (0,8541, diferença de 0,0045). Por isso ficou como modelo de A, B e C.
+- **A Regressão Logística (0,8412)** ficou perto e tem recall maior (0,7865 contra 0,7485): encontra mais sobreviventes, mas erra mais quando diz que alguém sobreviveu (precisão 0,8277 contra 0,8533).
+- **Random Forest, Árvore de Decisão e KNN decoram o treino:** a Random Forest acerta 88,9% no treino e 83,9% na validação (diferença de 0,049); a Árvore e o KNN, 0,033 e 0,035. O KNN também foi o pior dos três na validação (0,8215).
+- **O Naive Bayes foi o pior (0,8094).** Tem o maior recall (0,8509), mas a menor precisão (0,7257) e a menor especificidade (0,7996): marca gente demais como sobrevivente. Uma explicação provável é que ele supõe colunas independentes, e aqui elas andam juntas (sexo, título e classe). Não testamos isso separadamente.
+- **O CatBoost (D) é o que mais decora:** 93,4% no treino e 84,2% na validação (diferença de 0,092), e teve a menor pontuação entre os enviados (0,77511).
+- **A acurácia de treino sozinha engana:** a Regressão Logística (0,8552) acerta mais no treino que o SVM (0,8541), mas vai pior na validação; o CatBoost é o melhor no treino e o pior no Kaggle entre A, B, C e D.
+
+### 5.4 Treino, validação e Kaggle
+
+| Solução | Treino | Validação cruzada | Kaggle | Treino − validação | Validação − Kaggle |
+|---|---|---|---|---|---|
+| A: SVM | 0,8541 | 0,8496 | 0,79186 | 0,0045 | 0,0577 |
+| B: PCA + SVM | 0,8541 | 0,8496 | 0,79186 | 0,0045 | 0,0577 |
+| C: seleção + SVM | 0,8575 | 0,8506 | 0,79186 | 0,0069 | 0,0587 |
+| D: PyCaret (CatBoost) | 0,9338 | 0,8415 | 0,77511 | 0,0923 | 0,0664 |
+
+O teste tem 418 passageiros, então **cada acerto vale 0,0024**: A, B e C acertaram 331 e a D, 324. Pela fórmula da proporção, a pontuação de um teste desse tamanho varia cerca de ±0,02 só por sorte (é uma estimativa, não foi medida). Por isso diferenças de poucos acertos entre envios não são conclusivas. O Kaggle ficou cerca de 6 pontos abaixo da validação nas quatro soluções. Não sabemos quanto vem do acaso e quanto vem de termos escolhido fator de outliers, parâmetros e colunas nos mesmos dados da validação.
+
+### 5.5 Evolução dos envios
+
+Todos os envios foram feitos em 30/11. O histórico completo, com o que mudou em cada um, está em `submissions/LOG.md`. A posição é a da melhor pontuação da equipe no momento do envio (nos demais, o Kaggle não mostra posição própria).
+
+| Envio | Solução | O que mudou | Validação cruzada | Kaggle | Posição da equipe |
+|---|---|---|---|---|---|
+| 01_A | A | SVM com todas as variáveis | 0,8340 | 0,77751 | 4.669 / 10.929 |
+| 02_B | B | LDA (1 componente) + SVM | 0,8274 | 0,77511 | sem posição própria |
+| 03_C | C | seleção (RFE, 17 colunas) + SVM | 0,8331 | 0,77511 | sem posição própria |
+| 04_D | D | PyCaret: Gradient Boosting | 0,8312 | 0,75358 | sem posição própria |
+| 05_A | A | **colunas de grupo** | 0,8489 | 0,78947 | 1.784 / 10.914 |
+| 06_B | B | PCA (17 componentes) com grupo | 0,8493 | 0,79186 | 1.557 / 10.914 |
+| 08_D | D | PyCaret com grupo: Ridge | 0,8447 | 0,79186 | 1.557 (empate com a B) |
+| 09_A | A, B e C | versão final (código reorganizado) | 0,8496 | 0,79186 | 1.566 / cerca de 10.930 |
+| 12_D | D | versão final: CatBoost | 0,8415 | 0,77511 | estimada entre 4.683 e 6.815 |
+
+As colunas de grupo foram a mudança que mais ajudou: a A foi de 0,77751 para 0,78947 e a D, de 0,75358 para 0,79186. Entre as duas fases também mudaram parâmetros e técnicas, então a diferença no Kaggle não mede só as colunas; a medida isolada é a validação (de 0,8301 para 0,8496, seção 2.6). Na versão final, a D passou a escolher o CatBoost pela validação e caiu para 0,77511, abaixo do Ridge da versão anterior (0,79186). Mantivemos a escolha pela validação, e não pela nota do teste.
+
+### 5.6 Colocação no ranking do Kaggle
 O Kaggle só mostra a posição da melhor pontuação da equipe. Consulta em 30/11/2026, com cerca de 10.930 equipes.
 
 | Solução | Kaggle | Posição |
@@ -148,7 +214,7 @@ O Kaggle só mostra a posição da melhor pontuação da equipe. Consulta em 30/
 | A, B e C | 0,79186 | **1.566** (oficial, no print) |
 | D | 0,77511 | entre 4.683 e 6.815 (estimada: faixa das equipes com essa pontuação no ranking baixado) |
 
-### 5.2 Prints do Kaggle
+### 5.7 Prints do Kaggle
 Pontuações: `09_A` (vale também para B e C) e `12_D`.
 
 ![Pontuações dos envios](prints/05_submissions_final.jpg)
@@ -176,8 +242,35 @@ Estes números são do treino e mostram **associação**, não causa.
 
 - **Quem mais sobreviveu:** mulheres, principalmente da 1ª e da 2ª classe.
 - **Quem menos sobreviveu:** homens adultos (título Mr), principalmente da 2ª e da 3ª classe.
-- **Cabine, tarifa e porto** andam junto com outras características, como a classe. Não testamos separar esses efeitos.
 - As famílias com 5 ou mais pessoas são poucas, então essas taxas variam muito.
+
+### 6.1 Por que a faixa de 31 a 50 anos sobreviveu mais?
+| | 18 a 30 anos | 31 a 50 anos |
+|---|---|---|
+| Passageiros | 296 | 241 |
+| Mulheres | 34,8% | 35,7% |
+| Na 1ª classe | 16,6% | 35,7% |
+| Na 3ª classe | 58,8% | 38,6% |
+| Sobreviveram | 35,5% | 42,3% |
+| Taxa com a mesma mistura de sexo e classe | 38,5% | 37,4% |
+
+Não é por ter mais mulheres: a proporção é quase igual. A faixa de 31 a 50 tem **muito mais gente na 1ª classe**. Quando as duas
+faixas são comparadas com a mesma mistura de sexo e classe, a vantagem some. O gráfico de idade sozinho engana. Os 177 passageiros
+sem idade ficaram de fora (a maioria é da 3ª classe). O porto segue a mesma lógica: em Cherbourg, 51% eram da 1ª classe, contra 20% em
+Southampton.
+
+### 6.2 Tarifa 0
+15 passageiros do treino (e 2 do teste) têm tarifa 0. Todos são homens, viajavam sozinhos e embarcaram em Southampton; quatro têm o
+bilhete `LINE` e outros têm números em sequência. Só 1 sobreviveu (7%, contra 18% dos outros homens adultos), mas são poucos casos. O
+arquivo não diz o motivo; **uma hipótese, não confirmada**, é de passagens sem cobrança de um grupo ligado à viagem.
+
+Testamos trocar o 0 pela mediana da classe, criar uma coluna `TarifaZero` e as duas coisas juntas: validação de 0,8502, 0,8495 e
+0,8494, contra 0,8496 sem mudar, e nenhuma das 418 previsões do teste mudou. **Mantivemos o dado original.**
+
+### 6.3 Falta de cabine
+Falta cabine em 18,5% da 1ª classe, 91,3% da 2ª e 97,6% da 3ª (687 passageiros no total, 70% da 3ª classe). **Não são funcionários:**
+o arquivo só tem passageiros, e a cabine não foi anotada, principalmente na 2ª e na 3ª classe. Por isso `TemCabine` funciona como um
+sinal de classe: sobreviveram 67% com cabine e 30% sem, mas dentro da mesma classe a diferença é menor (na 1ª, 66,5% contra 47,5%).
 
 ## 7. O que a gente concluiu
 
@@ -185,6 +278,7 @@ Estes números são do treino e mostram **associação**, não causa.
   colunas em vez de 31, e a maior validação cruzada. Na acurácia é um **empate** (0,8506 contra 0,8496); o que decide é
   ser mais simples.
 - **Reduzir ou selecionar variáveis não mudou o resultado no teste:** A, B e C previram o mesmo.
+- **Entre os modelos, o SVM foi o melhor na validação e o que menos decorou o treino; o Naive Bayes foi o pior** (seção 5.2 e 5.3).
 - **A solução D decorou parte do treino:** 93% no treino, 0,8415 na validação e 0,77511 no Kaggle. A acurácia de treino
   sozinha engana.
 - **Criar informação ajudou:** as colunas de grupo levaram a validação de 0,8301 para 0,8496. Como pensamos nelas
@@ -199,5 +293,5 @@ Estes números são do treino e mostram **associação**, não causa.
 - `titanic.ipynb`: EDA, preparação, soluções A, C e D e quadro comparativo.
 - `titanic_pca_lda.ipynb`: solução B (PCA e LDA).
 - `submissions/`: `2026-11-30_09_A.csv`, `10_B`, `11_C` (iguais) e `12_D`.
-- `resultados/quadro_comparativo.csv`: o quadro comparativo.
-- Prints do Kaggle (seção 5.2).
+- `resultados/quadro_comparativo.csv` e `resultados/quadro_todos_modelos.csv`: os quadros comparativos.
+- Prints do Kaggle (seção 5.7).

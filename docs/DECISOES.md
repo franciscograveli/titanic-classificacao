@@ -108,3 +108,58 @@ quadro gerado pelo código; relatório em linguagem da dupla, com seção sobre 
 anteriores nos mesmos dados; a busca final confirmou esses parâmetros. As validações podem estar um pouco otimistas.
 
 A versão anterior está no commit `d5ad62c`.
+
+## 01/12/2026: revisão dos dados do notebook (idade, tarifa 0, cabine)
+**Motivo (dupla):** dados que pareciam estranhos (taxas por sexo e classe, idade, tarifa 0, falta de cabine). Reconferimos
+os números do notebook com um cálculo independente: os números do texto conferiram.
+
+**O que a revisão achou e o que mudou:**
+- **Tabela de sexo e classe:** cada célula é a taxa **dentro do grupo** (72 de 144 mulheres da 3ª classe = 50%; 47 de 347 homens
+  = 14%). O notebook passou a mostrar sobreviveram, total e morreram, com uma explicação.
+- **Idade de 31 a 50 anos:** sobrevive mais (42,3% contra 35,5% de 18 a 30), mas **não** por ter mais mulheres (35,7% contra 34,8%).
+  Tem muito mais gente na 1ª classe (35,7% contra 16,6%). Com a mesma mistura de sexo e classe, as taxas ficam em 0,374 e 0,385.
+  O porto segue a mesma lógica (51% da 1ª classe em Cherbourg, 20% em Southampton).
+- **Tarifa (`Fare`):** é o valor do bilhete todo (1ª classe: mediana de 27,7 com 1 pessoa a 150,2 com 4). Os 16 "outliers" do
+  fator 8 são da 1ª classe e dividem só 6 bilhetes (mediana por pessoa 45,5). Registramos como limite do critério.
+- **Tarifa 0:** 15 passageiros no treino (todos homens, sozinhos, Southampton; só 1 sobreviveu) e 2 no teste. O arquivo não diz o motivo;
+  a hipótese de passagens sem cobrança **não está confirmada**. **Decisão: manter o dado original.**
+
+  | Teste (SVM, validação repetida) | Acurácia | Previsões do teste que mudam |
+  |---|---|---|
+  | Original | 0,8496 | referência |
+  | 0 trocado pela mediana da classe (de quem pagou) | 0,8502 | 0 |
+  | Só coluna `TarifaZero` | 0,8495 | 0 |
+  | Mediana da classe e `TarifaZero` | 0,8494 | 0 |
+
+  Diferença de até 0,0006, bem abaixo da variação entre partes (cerca de 0,02). Foi um teste exploratório feito fora do notebook.
+- **Cabine ausente:** 18,5% da 1ª classe, 91,3% da 2ª e 97,6% da 3ª. Não são funcionários: o arquivo só tem passageiros, e a cabine
+  não foi anotada. `TemCabine` age como sinal de classe (67% contra 30%; dentro da 1ª classe, 66,5% contra 47,5%).
+- **Gráficos que faltavam:** a contagem de sobreviventes e a variância do PCA não estavam salvas nos notebooks (só o texto
+  `<Figure size ...>`). Corrigido com `%matplotlib inline` na primeira célula.
+- **Textos corrigidos:** a variação entre partes é de cerca de 0,02 (antes 0,025); as colunas de grupo também ficam 0 quando o
+  resultado do grupo é misto e no máximo metade sobreviveu; `Embarked` e `Fare` são preenchidos fora do pipeline (sem efeito na
+  validação); os pares `Sex_female`/`Sex_male` e `Deck_Ausente`/`TemCabine` são redundantes e a seleção da C os manteve.
+- **B igual a A:** o PCA com 20 componentes guarda 99,7% da variância; é a explicação provável de as previsões coincidirem.
+  Não testada separadamente.
+- **`gamma=0.01` é o menor valor da grade:** com `C=3`, valores menores não melhoraram a validação.
+
+**O que não mudou:** modelos, parâmetros, métricas e os 12 arquivos de `submissions/`. Nenhum envio novo ao Kaggle foi necessário.
+
+## 01/12/2026: comparativo dos resultados no relatório
+**Motivo (dupla):** o professor cobrou muito o comparativo dos resultados no trabalho anterior (Spaceship Titanic), e o relatório
+só tinha o quadro das quatro soluções.
+
+**O que entrou:**
+- **Quadro de todos os modelos** (seção 5.2 do relatório; saída `resultados/quadro_todos_modelos.csv`): os seis modelos da seção 8 do
+  notebook e o CatBoost da D, com as cinco métricas de treino, a validação cruzada e a diferença treino − validação. As métricas de
+  treino dos seis modelos não existiam; agora o notebook as calcula. O Kaggle só aparece para quem foi enviado (SVM e D).
+- **Treino × validação × Kaggle** (5.4) e **evolução dos envios** (5.5), a partir do `submissions/LOG.md`.
+- **Como ler as métricas** e a análise de cada modelo (5.3).
+
+**Decisões e o porquê:**
+- **Não enviamos os outros modelos ao Kaggle.** O trabalho pede A a D, e o limite é de 10 envios por dia. Ficam como "não enviado",
+  sem inventar pontuação nem posição.
+- **A variação do teste (cerca de ±0,02) é estimativa** pela fórmula da proporção (418 linhas), não foi medida.
+- **A explicação para o Naive Bayes** (colunas dependentes) é provável, não testada; o texto diz isso.
+
+**O que não mudou:** modelos, parâmetros, métricas das quatro soluções e os arquivos de `submissions/`.

@@ -7,7 +7,7 @@ description: Executa os notebooks do Titanic do zero no Docker e confere resulta
 
 1. `./run.sh build` (só na primeira vez ou se `requirements.txt` mudar).
 2. `./run.sh exec`: roda primeiro o notebook B, que grava `resultados/solucao_B.csv`, e depois o principal, que gera
-   `resultados/quadro_comparativo.csv`.
+   `resultados/quadro_comparativo.csv` e `resultados/quadro_todos_modelos.csv`.
 3. `./run.sh check`: confere formato e as 418 linhas dos CSVs.
 
 ## Conferências
