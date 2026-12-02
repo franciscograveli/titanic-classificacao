@@ -213,12 +213,12 @@ Os envios das soluções foram feitos em 30/11 e os cinco do comparativo de mode
 As colunas de grupo foram a mudança que mais ajudou: a A foi de 0,77751 para 0,78947 e a D, de 0,75358 para 0,79186. Entre as duas fases também mudaram parâmetros e técnicas, então a diferença no Kaggle não mede só as colunas; a medida isolada é a validação (de 0,8301 para 0,8496, seção 2.6). Na versão final, a D passou a escolher o CatBoost pela validação e caiu para 0,77511, abaixo do Ridge da versão anterior (0,79186). Mantivemos a escolha pela validação, e não pela nota do teste.
 
 ### 5.6 Colocação no ranking do Kaggle
-O Kaggle só mostra a posição da melhor pontuação da equipe. Consulta em 30/11/2026, com cerca de 10.930 equipes. As faixas estimadas dos modelos de 01/12 vêm do ranking baixado em 01/12/2026 (10.962 equipes).
+O Kaggle só mostra a posição da melhor pontuação da equipe. A posição oficial é a do print de 01/12/2026 (ranking com 10.962 equipes). Em 30/11 ela era 1.566, com cerca de 10.930 equipes: a posição muda com o tempo, mesmo sem novo envio nosso. As faixas estimadas vêm do ranking baixado em 01/12/2026.
 
 | Solução | Kaggle | Posição |
 |---|---|---|
-| A, B e C | 0,79186 | **1.566** (oficial, no print) |
-| D | 0,77511 | entre 4.683 e 6.815 (estimada: faixa das equipes com essa pontuação no ranking baixado) |
+| A, B e C | 0,79186 | **1.592** (oficial, em 01/12, no print; era 1.566 em 30/11) |
+| D | 0,77511 | entre 4.731 e 6.849 (estimada: faixa das equipes com essa pontuação no ranking baixado em 01/12) |
 | Random Forest | 0,79186 | entre 1.403 e 1.596 (estimada) |
 | Árvore de Decisão | 0,78468 | entre 2.171 e 2.726 (estimada) |
 | Regressão Logística | 0,77033 | entre 7.445 e 7.943 (estimada) |
@@ -228,13 +228,24 @@ O Kaggle só mostra a posição da melhor pontuação da equipe. Consulta em 30/
 Os cinco envios de 01/12 não mudam a posição da equipe, que é a da melhor pontuação (0,79186). As faixas dizem onde cada pontuação ficaria no ranking. Esses envios não têm print: as pontuações vêm do comando `kaggle competitions submissions`.
 
 ### 5.7 Prints do Kaggle
-Pontuações: `09_A` (vale também para B e C) e `12_D`.
 
-![Pontuações dos envios](prints/05_submissions_final.jpg)
+Prints de 01/12/2026, depois dos 14 envios. Os dois primeiros listam todos os envios com a pontuação de cada um. O navegador traduziu alguns nomes na tela (por exemplo, `14_RandomForest` aparece como "Floresta aleatória"); os arquivos enviados são os do `LOG.md`.
 
-Posição da equipe.
+![Envios, parte 1](prints/03_submissions_1.png)
 
-![Posição no ranking](prints/06_ranking_final.jpg)
+Envios, parte 1: `06_B`, `08_D`, `09_A` (vale também para B e C), `14`, `05_A`, `15`, `01_A` e `02_B`.
+
+![Envios, parte 2](prints/04_submissions_2.png)
+
+Envios, parte 2: `03_C`, `12_D` (solução D, 0,77511), `13`, `16`, `04_D` e `17`.
+
+![Posição atual da equipe](prints/02_ultimo_ranking.png)
+
+Posição atual: **1.592**, com a melhor pontuação de 0,79186 (o último envio, o Naive Bayes, fez 0,74880).
+
+![Posição em 30/11](prints/01_melhor_ranking.jpg)
+
+Posição em 30/11: **1.566**, quando o último envio era a D (0,77511).
 
 ## 6. O que os dados mostram: quem teve mais chance de sobreviver
 

@@ -3,6 +3,9 @@
 Trabalho Prático III de Aprendizado de Máquina (IF Sudeste MG). Prevê quem sobreviveu no
 [Titanic](https://www.kaggle.com/competitions/titanic). Entrega: 04/12/2026.
 
+**Dupla:** Francisco Carlos de Assis Santos Junior e Luan Souza Cunha.  
+**Repositório:** https://github.com/franciscograveli/titanic-classificacao
+
 ## Resultado final
 | Solução | Validação cruzada | Kaggle |
 |---|---|---|
@@ -23,7 +26,7 @@ https://github.com/mramgti/ML
 | `scripts/` | Validador de submissão |
 | `skills/` | Procedimentos usados no projeto (skills do Claude Code) |
 | `submissions/` | CSVs de todas as versões (a final é de 09 a 12) e o log com o que funcionou e o que falhou |
-| `relatorio/` | `relatorio_tecnico.md` e `.html`, prints e `apresentacao.html` (slides: setas para navegar, `f` para tela cheia) |
+| `relatorio/` | `relatorio_tecnico.md`, `.html` e `.pdf`, prints e `apresentacao.html` (slides: setas para navegar, `f` para tela cheia) |
 | `resultados/` | Quadro comparativo gerado pelos notebooks |
 | `CLAUDE.md` | Regras para o assistente de código |
 

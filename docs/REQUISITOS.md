@@ -26,9 +26,9 @@ Legenda: ✅ atendido · ⚠️ atendido com ressalva · ⬜ pendente. Seções 
 | 2d. PyCaret e melhor estratégia | ✅ | seções 11 e 12 |
 | 3. Quadro com métricas de treino e Kaggle | ✅ | seção 12 e relatório |
 | 6a. Código `.ipynb` | ✅ | dois notebooks |
-| 6b. CSV submetido | ⚠️ | enviados `09_A` e `12_D`; `10_B` e `11_C` são idênticos ao `09_A` |
-| 6c. Relatório com métricas | ✅ / ⬜ | `.md` e `.html`; gerar PDF se necessário |
-| 6d. Print da colocação por método | ⚠️ | notas de A e D e posição da equipe (A, B, C); D com posição estimada |
+| 6b. CSV submetido | ⚠️ | enviados `09_A` e `12_D`; `10_B` e `11_C` são idênticos ao `09_A`; mais 5 envios de comparação (13 a 17) |
+| 6c. Relatório com métricas | ✅ | `.pdf`, `.md` e `.html` |
+| 6d. Print da colocação por método | ⚠️ | prints de 01/12: todos os 14 envios com nota e a posição da equipe (1.592, A, B e C); D com posição estimada |
 | Entrega no SIGAA | ⬜ | dupla |
 
 ## Nota
