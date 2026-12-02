@@ -154,17 +154,17 @@ pontuação é a mesma. Enviamos o arquivo uma vez, com o nome da solução A.
 
 ### 5.2 Comparativo de todos os modelos testados
 
-Além das quatro soluções, comparamos os seis modelos da seção 3 (cada um com os melhores parâmetros) e o CatBoost da D. Só o SVM (A, B e C) e a D foram enviados ao Kaggle; os outros ficaram só na validação, para não gastar envios (o limite é de 10 por dia). A coluna **treino − validação** mostra o quanto o modelo decorou o treino. O CatBoost usa o pré-processamento do PyCaret (seção 4.4), por isso não é idêntico ao pipeline dos outros.
+Além das quatro soluções, comparamos os seis modelos da seção 3 (cada um com os melhores parâmetros) e o CatBoost da D. Os cinco que não são solução (Regressão Logística, Random Forest, Árvore, KNN e Naive Bayes) foram enviados ao Kaggle em 01/12, só para comparar; a escolha continua vindo da validação cruzada. Cada um foi treinado com o treino inteiro, com a mesma preparação. A coluna **treino − validação** mostra o quanto o modelo decorou o treino. O CatBoost usa o pré-processamento do PyCaret (seção 4.4), por isso não é idêntico ao pipeline dos outros.
 
 | Modelo | Acurácia (treino) | Precisão | Especificidade | Recall | F1 | Validação cruzada | Treino − validação | Kaggle |
 |---|---|---|---|---|---|---|---|---|
 | **SVM (A, B e C)** | 0,8541 | 0,8533 | 0,9199 | 0,7485 | 0,7975 | **0,8496** | 0,0045 | **0,79186** |
 | CatBoost (D) | 0,9338 | 0,9408 | 0,9654 | 0,8830 | 0,9111 | 0,8415 | 0,0923 | 0,77511 |
-| Regressão Logística | 0,8552 | 0,8277 | 0,8980 | 0,7865 | 0,8066 | 0,8412 | 0,0140 | não enviado |
-| Random Forest | 0,8889 | 0,8907 | 0,9381 | 0,8099 | 0,8484 | 0,8394 | 0,0495 | não enviado |
-| Árvore de Decisão | 0,8709 | 0,8721 | 0,9290 | 0,7778 | 0,8223 | 0,8379 | 0,0330 | não enviado |
-| KNN | 0,8563 | 0,8147 | 0,8852 | 0,8099 | 0,8123 | 0,8215 | 0,0348 | não enviado |
-| Naive Bayes | 0,8193 | 0,7257 | 0,7996 | 0,8509 | 0,7833 | 0,8094 | 0,0099 | não enviado |
+| Regressão Logística | 0,8552 | 0,8277 | 0,8980 | 0,7865 | 0,8066 | 0,8412 | 0,0140 | 0,77033 |
+| Random Forest | 0,8889 | 0,8907 | 0,9381 | 0,8099 | 0,8484 | 0,8394 | 0,0495 | 0,79186 |
+| Árvore de Decisão | 0,8709 | 0,8721 | 0,9290 | 0,7778 | 0,8223 | 0,8379 | 0,0330 | 0,78468 |
+| KNN | 0,8563 | 0,8147 | 0,8852 | 0,8099 | 0,8123 | 0,8215 | 0,0348 | 0,76315 |
+| Naive Bayes | 0,8193 | 0,7257 | 0,7996 | 0,8509 | 0,7833 | 0,8094 | 0,0099 | 0,74880 |
 
 **Como ler as métricas** (a classe positiva é "sobreviveu"): a **precisão** diz, entre os que o modelo previu como sobreviventes, quantos de fato sobreviveram; o **recall**, entre os que sobreviveram, quantos o modelo encontrou; a **especificidade**, entre os que morreram, quantos o modelo acertou; o **F1** é a média harmônica de precisão e recall.
 
@@ -174,8 +174,9 @@ Além das quatro soluções, comparamos os seis modelos da seção 3 (cada um co
 - **A Regressão Logística (0,8412)** ficou perto e tem recall maior (0,7865 contra 0,7485): encontra mais sobreviventes, mas erra mais quando diz que alguém sobreviveu (precisão 0,8277 contra 0,8533).
 - **Random Forest, Árvore de Decisão e KNN decoram o treino:** a Random Forest acerta 88,9% no treino e 83,9% na validação (diferença de 0,049); a Árvore e o KNN, 0,033 e 0,035. O KNN também foi o pior dos três na validação (0,8215).
 - **O Naive Bayes foi o pior (0,8094).** Tem o maior recall (0,8509), mas a menor precisão (0,7257) e a menor especificidade (0,7996): marca gente demais como sobrevivente. Uma explicação provável é que ele supõe colunas independentes, e aqui elas andam juntas (sexo, título e classe). Não testamos isso separadamente.
-- **O CatBoost (D) é o que mais decora:** 93,4% no treino e 84,2% na validação (diferença de 0,092), e teve a menor pontuação entre os enviados (0,77511).
+- **O CatBoost (D) é o que mais decora:** 93,4% no treino e 84,2% na validação (diferença de 0,092), e fez 0,77511 no Kaggle, abaixo do SVM (0,79186).
 - **A acurácia de treino sozinha engana:** a Regressão Logística (0,8552) acerta mais no treino que o SVM (0,8541), mas vai pior na validação; o CatBoost é o melhor no treino e o pior no Kaggle entre A, B, C e D.
+- **No Kaggle, SVM e Random Forest empataram (0,79186; 331 acertos).** Depois vêm a Árvore (0,78468), o CatBoost (0,77511), a Regressão Logística (0,77033), o KNN (0,76315) e o Naive Bayes (0,74880). O Naive Bayes foi o pior na validação e no Kaggle. A Random Forest empatar com o SVM, mesmo com validação menor (0,8394 contra 0,8496), cabe na variação do teste (cerca de ±0,02, estimada); por isso a escolha continua sendo da validação cruzada.
 
 ### 5.4 Treino, validação e Kaggle
 
@@ -190,7 +191,7 @@ O teste tem 418 passageiros, então **cada acerto vale 0,0024**: A, B e C acerta
 
 ### 5.5 Evolução dos envios
 
-Todos os envios foram feitos em 30/11. O histórico completo, com o que mudou em cada um, está em `submissions/LOG.md`. A posição é a da melhor pontuação da equipe no momento do envio (nos demais, o Kaggle não mostra posição própria).
+Os envios das soluções foram feitos em 30/11 e os cinco do comparativo de modelos, em 01/12 (seção 5.2). O histórico completo, com o que mudou em cada um, está em `submissions/LOG.md`. A posição é a da melhor pontuação da equipe no momento do envio (nos demais, o Kaggle não mostra posição própria).
 
 | Envio | Solução | O que mudou | Validação cruzada | Kaggle | Posição da equipe |
 |---|---|---|---|---|---|
@@ -203,16 +204,28 @@ Todos os envios foram feitos em 30/11. O histórico completo, com o que mudou em
 | 08_D | D | PyCaret com grupo: Ridge | 0,8447 | 0,79186 | 1.557 (empate com a B) |
 | 09_A | A, B e C | versão final (código reorganizado) | 0,8496 | 0,79186 | 1.566 / cerca de 10.930 |
 | 12_D | D | versão final: CatBoost | 0,8415 | 0,77511 | estimada entre 4.683 e 6.815 |
+| 13_RegLog | comparativo | Regressão Logística (C = 0,3) | 0,8412 | 0,77033 | sem posição própria |
+| 14_RF | comparativo | Random Forest (300 árvores, profundidade 8) | 0,8394 | 0,79186 | sem posição própria |
+| 15_Arvore | comparativo | Árvore de Decisão (profundidade 5) | 0,8379 | 0,78468 | sem posição própria |
+| 16_KNN | comparativo | KNN (9 vizinhos) | 0,8215 | 0,76315 | sem posição própria |
+| 17_NB | comparativo | Naive Bayes | 0,8094 | 0,74880 | sem posição própria |
 
 As colunas de grupo foram a mudança que mais ajudou: a A foi de 0,77751 para 0,78947 e a D, de 0,75358 para 0,79186. Entre as duas fases também mudaram parâmetros e técnicas, então a diferença no Kaggle não mede só as colunas; a medida isolada é a validação (de 0,8301 para 0,8496, seção 2.6). Na versão final, a D passou a escolher o CatBoost pela validação e caiu para 0,77511, abaixo do Ridge da versão anterior (0,79186). Mantivemos a escolha pela validação, e não pela nota do teste.
 
 ### 5.6 Colocação no ranking do Kaggle
-O Kaggle só mostra a posição da melhor pontuação da equipe. Consulta em 30/11/2026, com cerca de 10.930 equipes.
+O Kaggle só mostra a posição da melhor pontuação da equipe. Consulta em 30/11/2026, com cerca de 10.930 equipes. As faixas estimadas dos modelos de 01/12 vêm do ranking baixado em 01/12/2026 (10.962 equipes).
 
 | Solução | Kaggle | Posição |
 |---|---|---|
 | A, B e C | 0,79186 | **1.566** (oficial, no print) |
 | D | 0,77511 | entre 4.683 e 6.815 (estimada: faixa das equipes com essa pontuação no ranking baixado) |
+| Random Forest | 0,79186 | entre 1.403 e 1.596 (estimada) |
+| Árvore de Decisão | 0,78468 | entre 2.171 e 2.726 (estimada) |
+| Regressão Logística | 0,77033 | entre 7.445 e 7.943 (estimada) |
+| KNN | 0,76315 | entre 9.121 e 9.465 (estimada) |
+| Naive Bayes | 0,74880 | entre 10.281 e 10.355 (estimada) |
+
+Os cinco envios de 01/12 não mudam a posição da equipe, que é a da melhor pontuação (0,79186). As faixas dizem onde cada pontuação ficaria no ranking. Esses envios não têm print: as pontuações vêm do comando `kaggle competitions submissions`.
 
 ### 5.7 Prints do Kaggle
 Pontuações: `09_A` (vale também para B e C) e `12_D`.
@@ -278,7 +291,7 @@ sinal de classe: sobreviveram 67% com cabine e 30% sem, mas dentro da mesma clas
   colunas em vez de 31, e a maior validação cruzada. Na acurácia é um **empate** (0,8506 contra 0,8496); o que decide é
   ser mais simples.
 - **Reduzir ou selecionar variáveis não mudou o resultado no teste:** A, B e C previram o mesmo.
-- **Entre os modelos, o SVM foi o melhor na validação e o que menos decorou o treino; o Naive Bayes foi o pior** (seção 5.2 e 5.3).
+- **Entre os modelos, o SVM foi o melhor na validação e o que menos decorou o treino; o Naive Bayes foi o pior.** No Kaggle, SVM e Random Forest empataram em 0,79186 e o Naive Bayes ficou em último (0,74880) (seção 5.2 e 5.3).
 - **A solução D decorou parte do treino:** 93% no treino, 0,8415 na validação e 0,77511 no Kaggle. A acurácia de treino
   sozinha engana.
 - **Criar informação ajudou:** as colunas de grupo levaram a validação de 0,8301 para 0,8496. Como pensamos nelas

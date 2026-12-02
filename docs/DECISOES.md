@@ -163,3 +163,10 @@ só tinha o quadro das quatro soluções.
 - **A explicação para o Naive Bayes** (colunas dependentes) é provável, não testada; o texto diz isso.
 
 **O que não mudou:** modelos, parâmetros, métricas das quatro soluções e os arquivos de `submissions/`.
+
+## 01/12/2026: envio dos outros modelos ao Kaggle
+- **Pedido:** o relatório tinha "não enviado" nos cinco modelos que só tinham validação cruzada; o professor cobrou o comparativo de resultados no trabalho anterior.
+- **O que foi feito:** o notebook principal gera uma previsão do teste por modelo (`2026-12-01_13` a `17`), cada um com o melhor parâmetro do `GridSearchCV` e a mesma preparação. Os 5 foram enviados ao Kaggle (14 envios no total) e registrados no `LOG.md`.
+- **Resultado (Kaggle):** SVM e Random Forest 0,79186; Árvore 0,78468; CatBoost 0,77511; Regressão Logística 0,77033; KNN 0,76315; Naive Bayes 0,74880.
+- **Por que não muda a escolha:** a Random Forest empatou com o SVM, mas a validação dela é menor (0,8394 contra 0,8496) e cada acerto vale 0,0024 (o teste varia cerca de ±0,02, estimado). A decisão continua sendo da validação cruzada.
+- **Posição:** a da equipe segue a do melhor envio (1.566). As posições dos outros modelos são faixas estimadas com o ranking baixado em 01/12.
